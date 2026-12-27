@@ -1,20 +1,12 @@
-<img src="https://capsule-render.vercel.app/api?type=venom&amp;color=0:0d0d0d,30:1a0a2e,60:0d1b3e,100:003366&amp;height=300&amp;section=header&amp;text=MOHD%20AASIM%20ANSARI&amp;fontSize=54&amp;fontColor=00D9FF&amp;animation=twinkling&amp;fontAlignY=42&amp;desc=%E2%9A%A1%20Data%20Scientist%20%E2%9A%A1&amp;descAlignY=66&amp;descColor=BD00FF&amp;descSize=18" width="100%"/>
-
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;weight=800&amp;size=22&amp;pause=800&amp;color=00D9FF&amp;center=true&amp;vCenter=true&amp;random=false&amp;width=800&amp;lines=%F0%9F%93%8A+Data+Scientist;%F0%9F%94%AC+Data+Analysis+%E2%80%A2+Statistics+%E2%80%A2+Visualization;%F0%9F%93%88+Machine+Learning+%E2%80%A2+Time+Series+Forecasting;%F0%9F%A7%A0+Deep+Learning+%E2%80%A2+NLP+%E2%80%A2+Computer+Vision;%F0%9F%A4%96+Exploring+Gen+AI+%7C+LangChain+%E2%80%A2+RAG)](https://git.io/typing-svg)
+<img src="./assets/profile/hero.svg" width="98.5%" alt="Mohd Aasim Ansari, Data Scientist"/>
 
-<br/>
-
-![Profile Views](https://komarev.com/ghpvc/?username=aasimansari1&amp;color=00D9FF&amp;style=for-the-badge&amp;labelColor=0D1117&amp;label=PROFILE+VIEWS)
-&nbsp;
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-00D9FF?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white&amp;labelColor=0D1117)](https://linkedin.com/in/mohdaasimansari)
-&nbsp;
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit_Now-BD00FF?style=for-the-badge&amp;logo=vercel&amp;logoColor=white&amp;labelColor=0D1117)](https://aasimansari1.github.io/mohdaasimansari.github.io/)
-&nbsp;
-[![Email](https://img.shields.io/badge/Gmail-Reach_Out-FFD700?style=for-the-badge&amp;logo=gmail&amp;logoColor=white&amp;labelColor=0D1117)](mailto:mohdaasimansari2003@gmail.com)
-&nbsp;
-[![GitHub](https://img.shields.io/github/followers/aasimansari1?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;label=Follow&amp;color=00D9FF&amp;labelColor=0D1117)](https://github.com/aasimansari1)
+![Profile Views](https://komarev.com/ghpvc/?username=aasimansari1&color=00A9D6&style=for-the-badge&label=VIEWS)
+[![Followers](https://img.shields.io/github/followers/aasimansari1?style=for-the-badge&logo=github&logoColor=white&label=Followers&color=8C5BFF&labelColor=101A33)](https://github.com/aasimansari1?tab=followers)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge)](https://linkedin.com/in/mohdaasimansari)
+[![Portfolio](https://img.shields.io/badge/Portfolio-B02FE0?style=for-the-badge)](https://aasimansari1.github.io/mohdaasimansari.github.io/)
+[![Email](https://img.shields.io/badge/Email-E0483E?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mohdaasimansari2003@gmail.com)
 
 </div>
 
@@ -49,38 +41,16 @@ class AasimAnsari:
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%"/>
 
-## 🟢 STATUS &amp; CURRENT WORK
+## 🟢 STATUS & CURRENT WORK
 
 <div align="center">
 
-<table>
-<tr>
-<td width="50%" align="center">
+<img src="./assets/profile/open-to.svg" width="98.5%" alt="Open to full-time, internship, research and freelance work in data science, data analysis and AI engineering"/>
 
-### 🟢 Open to Opportunities
-
-![Available](https://img.shields.io/badge/STATUS-AVAILABLE-00FF00?style=for-the-badge&amp;labelColor=0D1117)
-
-- 🧑‍💻 **Full-Time** — Data Science / Data Analysis / AI Engineering
-- 🎯 **Internship** — Data Science / Data Analysis / AI Engineering
-- 🔬 **Research** — Agentic AI, RAG Systems, LLMs
-- 💼 **Freelance** — Data Science + AI Projects
-
-</td>
-<td width="50%" align="center">
-
-### 🔥 Currently Building
-
-| Project | Status |
-|---------|--------|
-| 📊 [Daily EDA](https://github.com/aasimansari1/daily-eda) | ![Active](https://img.shields.io/badge/Active-00D9FF?style=flat-square) |
-| 📉 [Market Regime Detection](https://github.com/aasimansari1/market-regime-detection) | ![Completed](https://img.shields.io/badge/Completed-FFD700?style=flat-square) |
-| 📈 SalesCast AI | ![Live](https://img.shields.io/badge/Live-00FF00?style=flat-square) |
-| 🚦 YOLOv8 Real-Time Detector | ![Active](https://img.shields.io/badge/Active-BD00FF?style=flat-square) |
-
-</td>
-</tr>
-</table>
+<a href="https://github.com/aasimansari1/daily-eda"><img src="./assets/profile/work-eda.svg" width="24%" alt="Daily EDA: active"/></a>
+<a href="https://github.com/aasimansari1/market-regime-detection"><img src="./assets/profile/work-regime.svg" width="24%" alt="Market Regime Detection: completed"/></a>
+<a href="https://salescast-ai.onrender.com"><img src="./assets/profile/work-sales.svg" width="24%" alt="SalesCast AI: live"/></a>
+<a href="https://github.com/aasimansari1/smart-traffic-system"><img src="./assets/profile/work-traffic.svg" width="24%" alt="YOLOv8 traffic detector: active"/></a>
 
 </div>
 
