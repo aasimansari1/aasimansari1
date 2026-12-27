@@ -112,32 +112,10 @@ class AasimAnsari:
 
 <div align="center">
 
-<table>
-<tr>
-<td width="50%">
-<img src="https://github-readme-stats-eight-sable.vercel.app/api?username=aasimansari1&amp;theme=tokyonight&amp;show_icons=true&amp;hide_border=true&amp;count_private=true&amp;include_all_commits=true" width="100%"/>
-</td>
-<td width="50%">
-<img src="https://github-readme-stats-eight-sable.vercel.app/api/top-langs/?username=aasimansari1&amp;theme=tokyonight&amp;show_icons=true&amp;hide_border=true&amp;layout=compact&amp;langs_count=10" width="100%"/>
-</td>
-</tr>
-<tr>
-<td colspan="2">
-<img src="https://streak-stats.demolab.com?user=aasimansari1&amp;theme=tokyonight&amp;hide_border=true" width="100%"/>
-</td>
-</tr>
-</table>
+<img src="https://raw.githubusercontent.com/aasimansari1/aasimansari1/output/stats-overview.svg" width="98.5%" alt="GitHub overview: contributions, active days, longest streak"/>
 
-<br/>
-
-<table>
-<tr>
-<td><img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=aasimansari1&amp;theme=tokyonight" height="160"/></td>
-<td><img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=aasimansari1&amp;theme=tokyonight" height="160"/></td>
-</tr>
-</table>
-
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=aasimansari1&amp;theme=tokyonight" width="100%"/>
+<img src="https://raw.githubusercontent.com/aasimansari1/aasimansari1/output/stats-languages.svg" width="49%" alt="Languages by commits"/>
+<img src="https://raw.githubusercontent.com/aasimansari1/aasimansari1/output/stats-activity.svg" width="49%" alt="Recent contribution activity"/>
 
 </div>
 
@@ -147,7 +125,7 @@ class AasimAnsari:
 
 <div align="center">
 
-[![Trophy](https://github-trophies.vercel.app/?username=aasimansari1&amp;theme=tokyonight&amp;no-frame=true&amp;no-bg=true&amp;margin-w=4&amp;column=4)](https://github.com/aasimansari1)
+<img src="https://raw.githubusercontent.com/aasimansari1/aasimansari1/output/trophies.svg" width="98.5%" alt="Milestones: commits, followers, pull requests, own projects, daily EDAs"/>
 
 </div>
 
