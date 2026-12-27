@@ -27,7 +27,6 @@ query($login: String!) {
     contributionsCollection {
       contributionYears
       contributionCalendar {
-        totalContributions
         weeks { contributionDays { date contributionCount contributionLevel } }
       }
       commitContributionsByRepository(maxRepositories: 100) {
@@ -104,23 +103,22 @@ def all_time_contributions(years):
     return sum(year["contributionCalendar"]["totalContributions"] for year in result["data"]["user"].values())
 
 
-def overview(stars, all_time, total, active, longest, since):
+def overview(stars, all_time, active, longest, since):
     items = [
         (f"{stars:,}", "Stars earned", "on my projects", "#FFD700"),
         (f"{all_time:,}", "Contributions", "all time", "#00FF88"),
-        (f"{total:,}", "Contributions", "in the last year", "#00D9FF"),
         (f"{active}", "Active days", "in the last year", "#DA7BFF"),
         (f"{longest} days", "Longest streak", "in the last year", "#FF4D8D"),
         (since, "On GitHub since", "and still building", "#FF9F43"),
     ]
     body = ""
     for i, (value, name, note, color) in enumerate(items):
-        x = 20 + i * 158
-        body += (f'<rect x="{x}" y="22" width="150" height="116" rx="18" fill="{color}" fill-opacity=".13" '
+        x = 22 + i * 189
+        body += (f'<rect x="{x}" y="22" width="180" height="116" rx="18" fill="{color}" fill-opacity=".13" '
                  f'stroke="{color}" stroke-opacity=".8" stroke-width="1.6"/>')
-        body += text(x + 75, 68, value, 29, color, 700)
-        body += text(x + 75, 96, name, 15, "#F1F5FB", 600)
-        body += text(x + 75, 118, note, 12.5, "#C6D0E0")
+        body += text(x + 90, 68, value, 32, color, 700)
+        body += text(x + 90, 96, name, 16, "#F1F5FB", 600)
+        body += text(x + 90, 118, note, 13, "#C6D0E0")
     card("stats-overview.svg", 980, 160, "", "#00D9FF", "#FF4D8D", body,
          "; ".join(f"{name} {note}: {value}" for value, name, note, _ in items))
 
@@ -241,7 +239,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     stars = sum(node["stargazerCount"] for node in user["repositories"]["nodes"])
     overview(stars, all_time_contributions(collection["contributionYears"]),
-             calendar["totalContributions"], sum(1 for d in days if d["contributionCount"]),
+             sum(1 for d in days if d["contributionCount"]),
              longest, user["createdAt"][:4])
     languages(counts, colors)
     heatmap(calendar["weeks"])
