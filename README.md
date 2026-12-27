@@ -26,21 +26,22 @@
 class AasimAnsari:
     def __init__(self):
         self.name        = "Mohd Aasim Ansari"
-        self.role        = "Aspiring Data Scientist & AI Engineer"
-        self.expertise   = ["Data Science", "Machine Learning", "Deep Learning",
-                            "NLP", "Computer Vision", "Gen AI", "RAG Pipelines",
-                            "Agentic AI", "Multi-Agent Systems", "Full Stack Development"]
+        self.role        = "Data Scientist"
+        self.expertise   = ["Data Analysis & EDA", "Statistics", "Machine Learning",
+                            "Time Series Forecasting", "Deep Learning", "NLP",
+                            "Computer Vision", "Gen AI"]
         self.stack = {
-            "Data Science"   : ["Pandas", "NumPy", "scikit-learn", "XGBoost",
-                                "TensorFlow", "Matplotlib", "Seaborn"],
-            "Gen AI"         : ["OpenAI API", "LangChain", "HuggingFace"],
-            "Full Stack"     : ["Python", "TypeScript", "React", "Node.js",
-                                "FastAPI", "Flask", "MongoDB", "TailwindCSS"],
+            "Languages"        : ["Python", "SQL"],
+            "Data Analysis"    : ["Pandas", "NumPy", "SciPy", "statsmodels", "Jupyter"],
+            "Visualization"    : ["Matplotlib", "Seaborn", "Plotly"],
+            "Machine Learning" : ["scikit-learn", "XGBoost", "LightGBM"],
+            "Deep Learning"    : ["TensorFlow", "YOLOv8", "OpenCV"],
+            "NLP & Gen AI"     : ["spaCy", "NLTK", "HuggingFace", "LangChain", "OpenAI API"],
+            "Deployment"       : ["FastAPI", "Flask", "Streamlit", "Docker"],
         }
-        self.learning    = ["LangGraph", "CrewAI", "AutoGen", "PyTorch",
-                            "LlamaIndex", "Groq", "Ollama"]
-        self.current_focus = "Full Stack Data Science with Gen AI and Agentic AI"
-        self.open_to     = ["Full-Time Roles", "Internships", "Open Source Contributions", "Collaborations"]
+        self.learning      = ["PyTorch", "RAG Pipelines", "LangGraph", "CrewAI"]
+        self.current_focus = "Data Science with Gen AI and Agentic AI"
+        self.open_to       = ["Full-Time Roles", "Internships", "Open Source Contributions", "Collaborations"]
 
     def __repr__(self):
         return "Always learning. Always building. Always delivering. 🚀"
