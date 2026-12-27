@@ -99,8 +99,6 @@ class AasimAnsari:
 <table>
 <tr>
 <td align="center" width="92"><img src="https://go-skill-icons.vercel.app/api/icons?i=python" width="44" height="44" alt="Python"/><br><sub><b>Python ⭐</b></sub></td>
-<td align="center" width="92"><img src="https://go-skill-icons.vercel.app/api/icons?i=js" width="44" height="44" alt="JavaScript"/><br><sub><b>JavaScript ⭐</b></sub></td>
-<td align="center" width="92"><img src="https://go-skill-icons.vercel.app/api/icons?i=ts" width="44" height="44" alt="TypeScript"/><br><sub><b>TypeScript ⭐</b></sub></td>
 <td align="center" width="92"><img src="https://go-skill-icons.vercel.app/api/icons?i=bash" width="44" height="44" alt="Bash"/><br><sub><b>Bash</b></sub></td>
 <td align="center" width="92"><img src="https://go-skill-icons.vercel.app/api/icons?i=mysql" width="44" height="44" alt="MySQL"/><br><sub><b>MySQL</b></sub></td>
 <td align="center" width="92"><img src="https://go-skill-icons.vercel.app/api/icons?i=postgres" width="44" height="44" alt="PostgreSQL"/><br><sub><b>PostgreSQL ⭐</b></sub></td>
@@ -203,7 +201,6 @@ class AasimAnsari:
 <td align="center" width="92"><img src="https://go-skill-icons.vercel.app/api/icons?i=vscode" width="44" height="44" alt="VS Code"/><br><sub><b>VS Code</b></sub></td>
 <td align="center" width="92"><img src="https://go-skill-icons.vercel.app/api/icons?i=postman" width="44" height="44" alt="Postman"/><br><sub><b>Postman</b></sub></td>
 <td align="center" width="92"><img src="https://go-skill-icons.vercel.app/api/icons?i=anaconda" width="44" height="44" alt="Anaconda"/><br><sub><b>Anaconda</b></sub></td>
-<td align="center" width="92"><img src="https://go-skill-icons.vercel.app/api/icons?i=figma" width="44" height="44" alt="Figma"/><br><sub><b>Figma</b></sub></td>
 </tr>
 </table>
 
