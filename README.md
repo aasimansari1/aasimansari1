@@ -164,21 +164,17 @@ class AasimAnsari:
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aasimansari1/aasimansari1/output/github-snake-dark.svg"/>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/aasimansari1/aasimansari1/output/github-snake.svg"/>
-  <img alt="GitHub Snake" src="https://raw.githubusercontent.com/aasimansari1/aasimansari1/output/github-snake.svg" width="100%"/>
-</picture>
+<img src="https://raw.githubusercontent.com/aasimansari1/aasimansari1/output/snake-card.svg" width="98.5%" alt="Animated snake eating my GitHub contribution graph"/>
 
 </div>
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%"/>
 
-## 💬 QUOTE
+## 💬 QUOTE OF THE DAY
 
 <div align="center">
 
-[![Quote](https://quotes-github-readme.vercel.app/api?type=horizontal&amp;theme=dark)](https://github.com/piyushsuthar/github-readme-quotes)
+<img src="https://raw.githubusercontent.com/aasimansari1/aasimansari1/output/quote.svg" width="98.5%" alt="Data science quote of the day"/>
 
 </div>
 
@@ -188,15 +184,12 @@ class AasimAnsari:
 
 <div align="center">
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-00D9FF?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white&amp;labelColor=0D1117)](https://linkedin.com/in/mohdaasimansari)
-&nbsp;&nbsp;
-[![Portfolio](https://img.shields.io/badge/Portfolio-Explore-BD00FF?style=for-the-badge&amp;logo=vercel&amp;logoColor=white&amp;labelColor=0D1117)](https://aasimansari1.github.io/mohdaasimansari.github.io/)
-&nbsp;&nbsp;
-[![Email](https://img.shields.io/badge/Email-Reach_Out-FFD700?style=for-the-badge&amp;logo=gmail&amp;logoColor=white&amp;labelColor=0D1117)](mailto:mohdaasimansari2003@gmail.com)
+<a href="https://linkedin.com/in/mohdaasimansari"><img src="./assets/profile/linkedin.svg" width="24%" alt="LinkedIn"/></a>
+<a href="https://aasimansari1.github.io/mohdaasimansari.github.io/"><img src="./assets/profile/portfolio.svg" width="24%" alt="Portfolio"/></a>
+<a href="https://www.kaggle.com/aasim2003"><img src="./assets/profile/kaggle.svg" width="24%" alt="Kaggle"/></a>
+<a href="mailto:mohdaasimansari2003@gmail.com"><img src="./assets/profile/email.svg" width="24%" alt="Email"/></a>
 
-<br/>
-
-> *"The best way to predict the future is to build it with AI."*
+**Open to data science, data analysis and AI engineering roles. Let's talk!**
 
 </div>
 
