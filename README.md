@@ -73,8 +73,8 @@ class AasimAnsari:
 
 | Project | Status |
 |---------|--------|
-| 🤖 Multi-Agent AI System | ![WIP](https://img.shields.io/badge/In_Progress-FFD700?style=flat-square) |
-| 🧠 Agentic RAG Chatbot | ![Active](https://img.shields.io/badge/Active-00D9FF?style=flat-square) |
+| 📊 [Daily EDA](https://github.com/aasimansari1/daily-eda) | ![Active](https://img.shields.io/badge/Active-00D9FF?style=flat-square) |
+| 📉 [Market Regime Detection](https://github.com/aasimansari1/market-regime-detection) | ![Completed](https://img.shields.io/badge/Completed-FFD700?style=flat-square) |
 | 📈 SalesCast AI | ![Live](https://img.shields.io/badge/Live-00FF00?style=flat-square) |
 | 🚦 YOLOv8 Real-Time Detector | ![Active](https://img.shields.io/badge/Active-BD00FF?style=flat-square) |
 
