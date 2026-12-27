@@ -114,6 +114,8 @@ class AasimAnsari:
 
 <img src="https://raw.githubusercontent.com/aasimansari1/aasimansari1/output/stats-overview.svg" width="98.5%" alt="GitHub overview: contributions, active days, longest streak"/>
 
+<img src="https://raw.githubusercontent.com/aasimansari1/aasimansari1/output/stats-grade.svg" width="98.5%" alt="GitHub grade, updated daily"/>
+
 <img src="https://raw.githubusercontent.com/aasimansari1/aasimansari1/output/stats-languages.svg" width="49%" alt="Languages by commits"/>
 <img src="https://raw.githubusercontent.com/aasimansari1/aasimansari1/output/stats-activity.svg" width="49%" alt="Recent contribution activity"/>
 
@@ -135,13 +137,7 @@ class AasimAnsari:
 
 <div align="center">
 
-![Pull Shark](https://img.shields.io/badge/🦈_Pull_Shark-Gold_×4-FFD700?style=for-the-badge&amp;labelColor=0D1117)
-&nbsp;
-![Pair Extraordinaire](https://img.shields.io/badge/👥_Pair_Extraordinaire-Gold_×4-00D9FF?style=for-the-badge&amp;labelColor=0D1117)
-&nbsp;
-![Quickdraw](https://img.shields.io/badge/⚡_Quickdraw-Unlocked-BD00FF?style=for-the-badge&amp;labelColor=0D1117)
-&nbsp;
-![YOLO](https://img.shields.io/badge/🎯_YOLO-Unlocked-00FF88?style=for-the-badge&amp;labelColor=0D1117)
+<a href="https://github.com/aasimansari1?tab=achievements"><img src="./assets/profile/achievements.svg" width="98.5%" alt="GitHub achievements: Pull Shark (Gold x4), Pair Extraordinaire (Gold x4), Starstruck, Quickdraw, YOLO"/></a>
 
 </div>
 
