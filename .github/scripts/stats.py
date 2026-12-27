@@ -13,6 +13,8 @@ USER = os.environ["GH_USER"]
 TOKEN = os.environ["GH_TOKEN"]
 OUT = sys.argv[1] if len(sys.argv) > 1 else "dist"
 FONT = 'font-family="Poppins,Segoe UI,Helvetica,Arial,sans-serif"'
+LEVELS = [("S", 1), ("A+", 12.5), ("A", 25), ("A-", 37.5), ("B+", 50), ("B", 62.5), ("B-", 75), ("C+", 87.5), ("C", 100)]
+COLORS = ["#FFD700", "#00FF88", "#00E0B8", "#00D9FF", "#4F9BFF", "#8C7BFF", "#DA7BFF", "#FF6FA3", "#FF9F43"]
 
 QUERY = """
 query($login: String!) {
@@ -20,12 +22,14 @@ query($login: String!) {
     createdAt
     followers { totalCount }
     pullRequests { totalCount }
+    issues { totalCount }
     repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, first: 100) {
       totalCount
       nodes { stargazerCount }
     }
     contributionsCollection {
       contributionYears
+      totalPullRequestReviewContributions
       contributionCalendar {
         weeks { contributionDays { date contributionCount contributionLevel } }
       }
@@ -121,6 +125,53 @@ def overview(stars, all_time, active, longest, since):
         body += text(x + 90, 118, note, 13, "#C6D0E0")
     card("stats-overview.svg", 980, 160, "", "#00D9FF", "#FF4D8D", body,
          "; ".join(f"{name} {note}: {value}" for value, name, note, _ in items))
+
+
+def grade(commits, prs, issues, reviews, stars, followers):
+    """Same scoring as github-readme-stats: (level, percentile), where a lower percentile is better."""
+    def exponential(x):
+        return 1 - 2 ** -x
+
+    def log_normal(x):
+        return x / (1 + x)
+
+    parts = [
+        (2, exponential(commits / 1000)),
+        (3, exponential(prs / 50)),
+        (1, exponential(issues / 25)),
+        (1, exponential(reviews / 2)),
+        (4, log_normal(stars / 50)),
+        (1, log_normal(followers / 10)),
+    ]
+    percentile = 100 * (1 - sum(w * score for w, score in parts) / sum(w for w, _ in parts))
+    level = next(name for name, limit in LEVELS if percentile <= limit)
+    return level, percentile
+
+
+def grade_card(level, percentile):
+    radius, cx, cy = 58, 122, 100
+    around = 2 * math.pi * radius
+    names = [name for name, _ in LEVELS]
+    position = names.index(level)
+    body = (f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="13"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="url(#bd)" stroke-width="13" stroke-linecap="round" '
+            f'stroke-dasharray="{around * (100 - percentile) / 100:.2f} {around:.2f}" transform="rotate(-90 {cx} {cy})"/>')
+    body += text(cx, cy + 15, level, 44, "#FFFFFF", 700)
+    body += text(226, 56, "GitHub Grade", 24, "#00FF88", 700, "start")
+    score = f"Score {100 - percentile:.0f} out of 100"
+    if position:
+        score += f"  \u00b7  Next grade: {names[position - 1]}"
+    body += text(226, 84, score, 16, "#F1F5FB", 600, "start")
+    for i, (name, color) in enumerate(zip(names, COLORS)):
+        x = 226 + i * 80
+        current = name == level
+        body += (f'<rect x="{x}" y="104" width="72" height="38" rx="11" fill="{color}" fill-opacity="{1 if current else 0.16}" '
+                 f'stroke="{color}" stroke-opacity="{1 if current else 0.6}" stroke-width="1.6"/>')
+        body += text(x + 36, 129, name, 17, "#0A0D1C" if current else "#F1F5FB", 700)
+    body += text(226, 168, "Based on commits, pull requests, stars, followers, issues and reviews",
+                 13.5, "#C6D0E0", 400, "start")
+    card("stats-grade.svg", 980, 200, "", "#00FF88", "#BD00FF", body,
+         f"GitHub grade {level}, score {100 - percentile:.0f} out of 100")
 
 
 def languages(counts, colors):
@@ -241,6 +292,10 @@ def main():
     overview(stars, all_time_contributions(collection["contributionYears"]),
              sum(1 for d in days if d["contributionCount"]),
              longest, user["createdAt"][:4])
+    grade_card(*grade(
+        commits, user["pullRequests"]["totalCount"], user["issues"]["totalCount"],
+        collection["totalPullRequestReviewContributions"], stars, user["followers"]["totalCount"],
+    ))
     languages(counts, colors)
     heatmap(calendar["weeks"])
     trophies([
