@@ -61,8 +61,8 @@ class AasimAnsari:
 
 ![Available](https://img.shields.io/badge/STATUS-AVAILABLE-00FF00?style=for-the-badge&amp;labelColor=0D1117)
 
-- 🧑‍💻 **Full-Time** — Data Science / Machine Learning / Gen AI
-- 🎯 **Internship** — Data Science / Machine Learning / Gen AI
+- 🧑‍💻 **Full-Time** — Data Science / Data Analysis / AI Engineering
+- 🎯 **Internship** — Data Science / Data Analysis / AI Engineering
 - 🔬 **Research** — Agentic AI, RAG Systems, LLMs
 - 💼 **Freelance** — Data Science + AI Projects
 
