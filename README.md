@@ -33,7 +33,7 @@ class AasimAnsari:
         self.stack = {
             "Languages"        : ["Python", "SQL"],
             "Data Analysis"    : ["Pandas", "NumPy", "SciPy", "statsmodels", "Jupyter"],
-            "Visualization"    : ["Power BI", "Matplotlib", "Seaborn", "Plotly"],
+            "Visualization"    : ["Matplotlib", "Seaborn", "Plotly"],
             "Machine Learning" : ["scikit-learn", "XGBoost", "LightGBM"],
             "Deep Learning"    : ["TensorFlow", "YOLOv8", "OpenCV"],
             "NLP & Gen AI"     : ["spaCy", "NLTK", "HuggingFace", "LangChain", "OpenAI API"],
@@ -122,7 +122,7 @@ class AasimAnsari:
 </tr>
 </table>
 
-![Statistics & EDA](https://img.shields.io/badge/Statistics_&_EDA-00D9FF?style=for-the-badge&labelColor=0D1117) ![Power BI](https://img.shields.io/badge/Power_BI-FFD700?style=for-the-badge&labelColor=0D1117)
+![Statistics & EDA](https://img.shields.io/badge/Statistics_&_EDA-00D9FF?style=for-the-badge&labelColor=0D1117)
 
 <img src="https://capsule-render.vercel.app/api?type=soft&height=44&section=header&fontSize=20&fontColor=0D1117&fontAlignY=52&text=Machine%20Learning&color=0:FFD700,100:00FF88" width="640"/>
 
