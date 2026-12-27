@@ -151,53 +151,14 @@ class AasimAnsari:
 
 <div align="center">
 
-<table>
-<tr>
-<td width="50%">
+<a href="https://github.com/aasimansari1/Sales-Forecasting-System"><img src="./assets/projects/sales.svg" width="49%" alt="SalesCast AI: Forecasts sales with 5 models, finds anomalies and groups customers by value (RFM). XGBoost, ARIMA, Prophet, LSTM, FastAPI"/></a>
+<a href="https://github.com/aasimansari1/smart-city-analytics-platform"><img src="./assets/projects/city.svg" width="49%" alt="Smart City Analytics: Predicts and explores city traffic, pollution, transport and energy data. Random Forest, scikit-learn, Pandas, FastAPI"/></a>
 
-[![SalesCast AI](https://github-readme-stats-eight-sable.vercel.app/api/pin/?username=aasimansari1&amp;repo=Sales-Forecasting-System&amp;theme=tokyonight&amp;hide_border=true)](https://github.com/aasimansari1/Sales-Forecasting-System)
+<a href="https://github.com/aasimansari1/AI-Powered-Job-Salary-Estimator"><img src="./assets/projects/salary.svg" width="49%" alt="AI Job Salary Estimator: Predicts salaries from job details in an interactive dashboard comparing 4 ML models. XGBoost, LightGBM, Plotly, Streamlit"/></a>
+<a href="https://github.com/aasimansari1/fake-news-detector"><img src="./assets/projects/fake.svg" width="49%" alt="FakeShield: Detects fake news from text and shows a confidence score, with 4 models compared. TF-IDF, NLTK, scikit-learn, Flask"/></a>
 
-</td>
-<td width="50%">
-
-[![Smart City Analytics](https://github-readme-stats-eight-sable.vercel.app/api/pin/?username=aasimansari1&amp;repo=smart-city-analytics-platform&amp;theme=tokyonight&amp;hide_border=true)](https://github.com/aasimansari1/smart-city-analytics-platform)
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-[![AI Job Salary Estimator](https://github-readme-stats-eight-sable.vercel.app/api/pin/?username=aasimansari1&amp;repo=AI-Powered-Job-Salary-Estimator&amp;theme=tokyonight&amp;hide_border=true)](https://github.com/aasimansari1/AI-Powered-Job-Salary-Estimator)
-
-</td>
-<td width="50%">
-
-[![Fake News Detector](https://github-readme-stats-eight-sable.vercel.app/api/pin/?username=aasimansari1&amp;repo=fake-news-detector&amp;theme=tokyonight&amp;hide_border=true)](https://github.com/aasimansari1/fake-news-detector)
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-[![AI Resume Screener](https://github-readme-stats-eight-sable.vercel.app/api/pin/?username=aasimansari1&amp;repo=Resume-Screening&amp;theme=tokyonight&amp;hide_border=true)](https://github.com/aasimansari1/Resume-Screening)
-
-</td>
-<td width="50%">
-
-[![Smart Traffic System](https://github-readme-stats-eight-sable.vercel.app/api/pin/?username=aasimansari1&amp;repo=smart-traffic-system&amp;theme=tokyonight&amp;hide_border=true)](https://github.com/aasimansari1/smart-traffic-system)
-
-</td>
-</tr>
-</table>
-
-| Project | What it does | Stack |
-|---|---|---|
-| 📈 SalesCast AI | Sales forecasting · 5 models · anomaly detection · RFM segmentation | XGBoost · ARIMA · Prophet · LSTM |
-| 🏙️ Smart City Analytics | Traffic, pollution, transport &amp; energy analytics with ML | Python · Pandas · scikit-learn |
-| 💸 AI Job Salary Estimator | Instant salary predictions from job features | XGBoost · LightGBM · Streamlit |
-| 📰 FakeShield | NLP fake-news detector · 95% accuracy · confidence scores | TF-IDF · scikit-learn · Flask |
-| 🤖 AI Resume Screener | Rank 100s of resumes by job relevance | Python · spaCy · Flask |
-| 🚦 Smart Traffic System | Dynamic signal control · emergency override | YOLOv8 · OpenCV · Computer Vision |
+<a href="https://github.com/aasimansari1/Resume-Screening"><img src="./assets/projects/resume.svg" width="49%" alt="AI Resume Screener: Reads resumes and ranks candidates by how well they match the job description. spaCy, TF-IDF, NLTK, Flask"/></a>
+<a href="https://github.com/aasimansari1/smart-traffic-system"><img src="./assets/projects/traffic.svg" width="49%" alt="Smart Traffic System: Detects vehicles with computer vision, adapts signal timing and gives way to emergencies. YOLOv8, OpenCV, NumPy, Python"/></a>
 
 </div>
 
