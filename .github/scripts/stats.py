@@ -9,12 +9,20 @@ from collections import Counter
 from datetime import date
 from xml.sax.saxutils import escape
 
-USER = os.environ["GH_USER"]
-TOKEN = os.environ["GH_TOKEN"]
+USER = os.environ.get("GH_USER", "")
+TOKEN = os.environ.get("GH_TOKEN", "")
 OUT = sys.argv[1] if len(sys.argv) > 1 else "dist"
 FONT = 'font-family="Poppins,Segoe UI,Helvetica,Arial,sans-serif"'
 LEVELS = [("S", 1), ("A+", 12.5), ("A", 25), ("A-", 37.5), ("B+", 50), ("B", 62.5), ("B-", 75), ("C+", 87.5), ("C", 100)]
 COLORS = ["#FFD700", "#00FF88", "#00E0B8", "#00D9FF", "#4F9BFF", "#8C7BFF", "#DA7BFF", "#FF6FA3", "#FF9F43"]
+QUOTES = [
+    (["All models are wrong,", "but some are useful."], "George E. P. Box", "Statistician"),
+    (["The purpose of computing is insight,", "not numbers."], "Richard Hamming", "Mathematician"),
+    (["The greatest value of a picture is when it forces us", "to notice what we never expected to see."],
+     "John W. Tukey", "Exploratory Data Analysis, 1977"),
+    (["Far better an approximate answer to the right question,", "than an exact answer to the wrong question."],
+     "John W. Tukey", "Adapted from The Future of Data Analysis, 1962"),
+]
 
 QUERY = """
 query($login: String!) {
@@ -258,6 +266,17 @@ def trophies(items):
          "Milestones: " + ", ".join(f"{name} {value:,}" for name, value, _ in items))
 
 
+def quote_card(today):
+    lines, author, source = QUOTES[today.toordinal() % len(QUOTES)]
+    body = ('<text x="44" y="118" font-family="Georgia,serif" font-size="130" fill="url(#bd)" fill-opacity=".75">\u201c</text>')
+    for i, line in enumerate(lines):
+        body += text(500, 74 + i * 36, line, 27, "#FFFFFF", 600)
+    body += '<rect x="460" y="130" width="80" height="4" rx="2" fill="url(#bd)"/>'
+    body += text(500, 162, author, 18, "#FFD700", 700)
+    body += text(500, 184, source, 13.5, "#C6D0E0")
+    card("quote.svg", 980, 208, "", "#FF4D8D", "#FFD700", body, f"{' '.join(lines)} - {author}")
+
+
 def main():
     result = fetch("https://api.github.com/graphql", {"query": QUERY, "variables": {"login": USER}})
     if result.get("errors"):
@@ -292,6 +311,7 @@ def main():
     overview(stars, all_time_contributions(collection["contributionYears"]),
              sum(1 for d in days if d["contributionCount"]),
              longest, user["createdAt"][:4])
+    quote_card(date.today())
     grade_card(*grade(
         commits, user["pullRequests"]["totalCount"], user["issues"]["totalCount"],
         collection["totalPullRequestReviewContributions"], stars, user["followers"]["totalCount"],

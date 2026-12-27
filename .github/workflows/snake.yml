@@ -26,6 +26,10 @@ jobs:
           outputs: |
             dist/github-snake.svg
             dist/github-snake-dark.svg?palette=github-dark
+            dist/snake-neon.svg?palette=github-dark&color_snake=#FF4D8D&color_dots=#22304F,#0B7E84,#00B3A6,#00D98B,#A3FF12
+
+      - name: Put the snake in a card
+        run: python3 .github/scripts/snake_card.py dist
 
       - uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
