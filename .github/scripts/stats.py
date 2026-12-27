@@ -20,8 +20,12 @@ query($login: String!) {
     createdAt
     followers { totalCount }
     pullRequests { totalCount }
-    repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) { totalCount }
+    repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, first: 100) {
+      totalCount
+      nodes { stargazerCount }
+    }
     contributionsCollection {
+      contributionYears
       contributionCalendar {
         totalContributions
         weeks { contributionDays { date contributionCount contributionLevel } }
@@ -86,23 +90,39 @@ def card(name, width, height, title, c1, c2, body, label):
         handle.write(svg)
 
 
-def overview(total, active, longest, since):
+def all_time_contributions(years):
+    """Add up every calendar year, because GitHub only returns one year at a time."""
+    parts = " ".join(
+        f'y{year}: contributionsCollection(from: "{year}-01-01T00:00:00Z", to: "{year}-12-31T23:59:59Z") '
+        "{ contributionCalendar { totalContributions } }"
+        for year in years
+    )
+    query = f"query($login: String!) {{ user(login: $login) {{ {parts} }} }}"
+    result = fetch("https://api.github.com/graphql", {"query": query, "variables": {"login": USER}})
+    if result.get("errors"):
+        raise SystemExit(f"GraphQL error: {result['errors']}")
+    return sum(year["contributionCalendar"]["totalContributions"] for year in result["data"]["user"].values())
+
+
+def overview(stars, all_time, total, active, longest, since):
     items = [
+        (f"{stars:,}", "Stars earned", "on my projects", "#FFD700"),
+        (f"{all_time:,}", "Contributions", "all time", "#00FF88"),
         (f"{total:,}", "Contributions", "in the last year", "#00D9FF"),
         (f"{active}", "Active days", "in the last year", "#DA7BFF"),
         (f"{longest} days", "Longest streak", "in the last year", "#FF4D8D"),
-        (since, "On GitHub since", "and still building", "#FFD700"),
+        (since, "On GitHub since", "and still building", "#FF9F43"),
     ]
     body = ""
     for i, (value, name, note, color) in enumerate(items):
-        x = 24 + i * 236
-        body += (f'<rect x="{x}" y="22" width="224" height="116" rx="18" fill="{color}" fill-opacity=".13" '
+        x = 20 + i * 158
+        body += (f'<rect x="{x}" y="22" width="150" height="116" rx="18" fill="{color}" fill-opacity=".13" '
                  f'stroke="{color}" stroke-opacity=".8" stroke-width="1.6"/>')
-        body += text(x + 112, 68, value, 34, color, 700)
-        body += text(x + 112, 96, name, 16, "#F1F5FB", 600)
-        body += text(x + 112, 118, note, 13, "#C6D0E0")
+        body += text(x + 75, 68, value, 29, color, 700)
+        body += text(x + 75, 96, name, 15, "#F1F5FB", 600)
+        body += text(x + 75, 118, note, 12.5, "#C6D0E0")
     card("stats-overview.svg", 980, 160, "", "#00D9FF", "#FF4D8D", body,
-         "; ".join(f"{name}: {value}" for value, name, _, _ in items))
+         "; ".join(f"{name} {note}: {value}" for value, name, note, _ in items))
 
 
 def languages(counts, colors):
@@ -219,7 +239,9 @@ def main():
             eda = max(eda, int(match.group(1)) if match else 0)
 
     os.makedirs(OUT, exist_ok=True)
-    overview(calendar["totalContributions"], sum(1 for d in days if d["contributionCount"]),
+    stars = sum(node["stargazerCount"] for node in user["repositories"]["nodes"])
+    overview(stars, all_time_contributions(collection["contributionYears"]),
+             calendar["totalContributions"], sum(1 for d in days if d["contributionCount"]),
              longest, user["createdAt"][:4])
     languages(counts, colors)
     heatmap(calendar["weeks"])
