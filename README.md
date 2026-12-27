@@ -92,109 +92,18 @@ class AasimAnsari:
 
 <i>From raw data to deployed models · ⭐ = used in one of my projects</i>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:00D9FF,50:BD00FF,100:00FF88&height=3&section=header" width="100%"/>
+<img src="./assets/stack/languages.svg" width="49%" alt="Languages &amp; Databases: Python, SQL, PostgreSQL, MongoDB, MySQL, Bash"/>
+<img src="./assets/stack/data-analysis.svg" width="49%" alt="Data Analysis &amp; Visualization: Pandas, NumPy, SciPy, Jupyter, Matplotlib, Seaborn, Plotly. Statistics, EDA, Feature Engineering"/>
 
-<img src="https://capsule-render.vercel.app/api?type=soft&height=44&section=header&fontSize=20&fontColor=0D1117&fontAlignY=52&text=Languages%20%C2%B7%20Databases&color=0:00D9FF,100:BD00FF" width="640" alt="Languages · Databases"/>
+<img src="./assets/stack/machine-learning.svg" width="49%" alt="Machine Learning &amp; Forecasting: Scikit-learn, XGBoost, LightGBM, Statsmodels. Time Series, Anomaly Detection, Customer Segmentation"/>
+<img src="./assets/stack/deep-learning.svg" width="49%" alt="Deep Learning, Vision &amp; NLP: TensorFlow, Keras, OpenCV, YOLOv8, spaCy, NLTK"/>
 
-<table>
-<tr>
-<td align="center" width="106"><img src="./assets/stack/python.svg" width="48" height="48" alt="Python"/><br><sub><b>Python ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/postgresql.svg" width="48" height="48" alt="PostgreSQL"/><br><sub><b>PostgreSQL ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/mongodb.svg" width="48" height="48" alt="MongoDB"/><br><sub><b>MongoDB ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/mysql.svg" width="48" height="48" alt="MySQL"/><br><sub><b>MySQL</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/bash.svg" width="48" height="48" alt="Bash"/><br><sub><b>Bash</b></sub></td>
-</tr>
-</table>
+<img src="./assets/stack/deployment.svg" width="49%" alt="Deployment: Streamlit, FastAPI, Flask, Docker, Render, Actions"/>
+<img src="./assets/stack/tools.svg" width="49%" alt="Tools: Git, GitHub, Linux, VS Code, Postman, Anaconda"/>
 
-<img src="https://capsule-render.vercel.app/api?type=soft&height=44&section=header&fontSize=20&fontColor=0D1117&fontAlignY=52&text=Data%20Analysis%20%C2%B7%20Visualization&color=0:BD00FF,100:FFD700" width="640" alt="Data Analysis · Visualization"/>
+<img src="./assets/stack/gen-ai.svg" width="49%" alt="Gen AI: OpenAI API, LangChain, HuggingFace. Embeddings, Prompt Engineering"/>
+<img src="./assets/stack/learning.svg" width="49%" alt="Currently Learning: PyTorch, LangGraph, CrewAI, MCP. RAG Pipelines, Agentic AI"/>
 
-<table>
-<tr>
-<td align="center" width="106"><img src="./assets/stack/pandas.svg" width="48" height="48" alt="Pandas"/><br><sub><b>Pandas ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/numpy.svg" width="48" height="48" alt="NumPy"/><br><sub><b>NumPy ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/scipy.svg" width="48" height="48" alt="SciPy"/><br><sub><b>SciPy ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/matplotlib.svg" width="48" height="48" alt="Matplotlib"/><br><sub><b>Matplotlib ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/seaborn.svg" width="48" height="48" alt="Seaborn"/><br><sub><b>Seaborn ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/plotly.svg" width="48" height="48" alt="Plotly"/><br><sub><b>Plotly ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/jupyter.svg" width="48" height="48" alt="Jupyter"/><br><sub><b>Jupyter ⭐</b></sub></td>
-</tr>
-</table>
-
-![Statistics](https://img.shields.io/badge/Statistics-00D9FF?style=for-the-badge&labelColor=0D1117) ![EDA](https://img.shields.io/badge/EDA-BD00FF?style=for-the-badge&labelColor=0D1117) ![Feature Engineering](https://img.shields.io/badge/Feature_Engineering-FFD700?style=for-the-badge&labelColor=0D1117)
-
-<img src="https://capsule-render.vercel.app/api?type=soft&height=44&section=header&fontSize=20&fontColor=0D1117&fontAlignY=52&text=Machine%20Learning%20%C2%B7%20Forecasting&color=0:FFD700,100:00FF88" width="640" alt="Machine Learning · Forecasting"/>
-
-<table>
-<tr>
-<td align="center" width="106"><img src="./assets/stack/scikit-learn.svg" width="48" height="48" alt="scikit-learn"/><br><sub><b>scikit-learn ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/xgboost.svg" width="48" height="48" alt="XGBoost"/><br><sub><b>XGBoost ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/lightgbm.svg" width="48" height="48" alt="LightGBM"/><br><sub><b>LightGBM ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/statsmodels.svg" width="48" height="48" alt="statsmodels"/><br><sub><b>statsmodels ⭐</b></sub></td>
-</tr>
-</table>
-
-![Time Series](https://img.shields.io/badge/Time_Series-FFD700?style=for-the-badge&labelColor=0D1117) ![Anomaly Detection](https://img.shields.io/badge/Anomaly_Detection-00FF88?style=for-the-badge&labelColor=0D1117) ![Customer Segmentation](https://img.shields.io/badge/Customer_Segmentation-00D9FF?style=for-the-badge&labelColor=0D1117)
-
-<img src="https://capsule-render.vercel.app/api?type=soft&height=44&section=header&fontSize=20&fontColor=0D1117&fontAlignY=52&text=Deep%20Learning%20%C2%B7%20Computer%20Vision%20%C2%B7%20NLP&color=0:00FF88,100:00D9FF" width="640" alt="Deep Learning · Computer Vision · NLP"/>
-
-<table>
-<tr>
-<td align="center" width="106"><img src="./assets/stack/tensorflow.svg" width="48" height="48" alt="TensorFlow"/><br><sub><b>TensorFlow ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/keras.svg" width="48" height="48" alt="Keras"/><br><sub><b>Keras ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/opencv.svg" width="48" height="48" alt="OpenCV"/><br><sub><b>OpenCV ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/yolov8.svg" width="48" height="48" alt="YOLOv8"/><br><sub><b>YOLOv8 ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/spacy.svg" width="48" height="48" alt="spaCy"/><br><sub><b>spaCy ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/nltk.svg" width="48" height="48" alt="NLTK"/><br><sub><b>NLTK ⭐</b></sub></td>
-</tr>
-</table>
-
-<img src="https://capsule-render.vercel.app/api?type=soft&height=44&section=header&fontSize=20&fontColor=0D1117&fontAlignY=52&text=Gen%20AI&color=0:00D9FF,100:BD00FF" width="640" alt="Gen AI"/>
-
-<table>
-<tr>
-<td align="center" width="106"><img src="./assets/stack/openai.svg" width="48" height="48" alt="OpenAI API"/><br><sub><b>OpenAI API ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/langchain.svg" width="48" height="48" alt="LangChain"/><br><sub><b>LangChain</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/huggingface.svg" width="48" height="48" alt="HuggingFace"/><br><sub><b>HuggingFace</b></sub></td>
-</tr>
-</table>
-
-![Embeddings](https://img.shields.io/badge/Embeddings-FFD700?style=for-the-badge&labelColor=0D1117) ![Prompt Engineering](https://img.shields.io/badge/Prompt_Engineering-00FF88?style=for-the-badge&labelColor=0D1117)
-
-<img src="https://capsule-render.vercel.app/api?type=soft&height=44&section=header&fontSize=20&fontColor=0D1117&fontAlignY=52&text=Deployment%20%C2%B7%20Tools&color=0:00D9FF,100:00FF88" width="640" alt="Deployment · Tools"/>
-
-<table>
-<tr>
-<td align="center" width="106"><img src="./assets/stack/streamlit.svg" width="48" height="48" alt="Streamlit"/><br><sub><b>Streamlit ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/fastapi.svg" width="48" height="48" alt="FastAPI"/><br><sub><b>FastAPI ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/flask.svg" width="48" height="48" alt="Flask"/><br><sub><b>Flask ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/docker.svg" width="48" height="48" alt="Docker"/><br><sub><b>Docker ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/render.svg" width="48" height="48" alt="Render"/><br><sub><b>Render ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/github-actions.svg" width="48" height="48" alt="Actions"/><br><sub><b>Actions ⭐</b></sub></td>
-</tr>
-<tr>
-<td align="center" width="106"><img src="./assets/stack/git.svg" width="48" height="48" alt="Git"/><br><sub><b>Git ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/github.svg" width="48" height="48" alt="GitHub"/><br><sub><b>GitHub ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/linux.svg" width="48" height="48" alt="Linux"/><br><sub><b>Linux ⭐</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/vscode.svg" width="48" height="48" alt="VS Code"/><br><sub><b>VS Code</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/postman.svg" width="48" height="48" alt="Postman"/><br><sub><b>Postman</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/anaconda.svg" width="48" height="48" alt="Anaconda"/><br><sub><b>Anaconda</b></sub></td>
-</tr>
-</table>
-
-<img src="https://capsule-render.vercel.app/api?type=soft&height=44&section=header&fontSize=20&fontColor=0D1117&fontAlignY=52&text=Currently%20Learning&color=0:BD00FF,100:00D9FF" width="640" alt="Currently Learning"/>
-
-<table>
-<tr>
-<td align="center" width="106"><img src="./assets/stack/pytorch.svg" width="48" height="48" alt="PyTorch"/><br><sub><b>PyTorch</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/langgraph.svg" width="48" height="48" alt="LangGraph"/><br><sub><b>LangGraph</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/crewai.svg" width="48" height="48" alt="CrewAI"/><br><sub><b>CrewAI</b></sub></td>
-<td align="center" width="106"><img src="./assets/stack/mcp.svg" width="48" height="48" alt="MCP"/><br><sub><b>MCP</b></sub></td>
-</tr>
-</table>
-
-![RAG Pipelines](https://img.shields.io/badge/RAG_Pipelines-00D9FF?style=for-the-badge&labelColor=0D1117) ![Agentic AI](https://img.shields.io/badge/Agentic_AI-BD00FF?style=for-the-badge&labelColor=0D1117)
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:00D9FF,50:BD00FF,100:00FF88&height=3&section=header" width="100%"/>
 </div>
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%"/>
