@@ -14,6 +14,13 @@
 
 ## 🧠 WHO AM I
 
+<div align="center">
+<img src="./assets/profile/about.svg" width="98.5%" alt="About Mohd Aasim Ansari, Data Scientist: skills, current learning and open roles"/>
+</div>
+
+<details>
+<summary><b>View as Python code</b></summary>
+
 ```python
 class AasimAnsari:
     def __init__(self):
@@ -38,6 +45,8 @@ class AasimAnsari:
     def __repr__(self):
         return "Always learning. Always building. Always delivering. 🚀"
 ```
+
+</details>
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%"/>
 
