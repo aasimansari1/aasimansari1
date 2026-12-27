@@ -1,4 +1,4 @@
-name: Generate Snake Animation
+name: Generate Snake and Stats
 
 on:
   schedule:
@@ -12,6 +12,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
+
+      - name: Draw stats cards
+        run: python3 .github/scripts/stats.py dist
+        env:
+          GH_USER: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}

@@ -1,0 +1,236 @@
+"""Draw the profile stats cards from live GitHub data. Standard library only."""
+import json
+import math
+import os
+import re
+import sys
+import urllib.request
+from collections import Counter
+from datetime import date
+from xml.sax.saxutils import escape
+
+USER = os.environ["GH_USER"]
+TOKEN = os.environ["GH_TOKEN"]
+OUT = sys.argv[1] if len(sys.argv) > 1 else "dist"
+FONT = 'font-family="Poppins,Segoe UI,Helvetica,Arial,sans-serif"'
+
+QUERY = """
+query($login: String!) {
+  user(login: $login) {
+    createdAt
+    followers { totalCount }
+    pullRequests { totalCount }
+    repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) { totalCount }
+    contributionsCollection {
+      contributionCalendar {
+        totalContributions
+        weeks { contributionDays { date contributionCount contributionLevel } }
+      }
+      commitContributionsByRepository(maxRepositories: 100) {
+        repository { isFork primaryLanguage { name color } }
+        contributions { totalCount }
+      }
+    }
+  }
+  repository(owner: $login, name: "daily-eda") {
+    defaultBranchRef { target { ... on Commit { history(first: 30) { nodes { messageHeadline } } } } }
+  }
+}
+"""
+
+
+def fetch(url, body=None):
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(body).encode() if body else None,
+        headers={
+            "Authorization": f"Bearer {TOKEN}",
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json",
+            "User-Agent": "profile-stats",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+def text(x, y, value, size, fill, weight=400, anchor="middle"):
+    return (f'<text x="{x}" y="{y}" text-anchor="{anchor}" {FONT} font-size="{size}" '
+            f'font-weight="{weight}" fill="{fill}">{escape(str(value))}</text>')
+
+
+def card(name, width, height, title, c1, c2, body, label):
+    def layer(fill, extra=""):
+        return (f'<rect x="1.5" y="1.5" width="{width - 3}" height="{height - 3}" rx="20" '
+                f'fill="url(#{fill})"{extra}/>')
+
+    heading = ""
+    if title:
+        heading = ('<rect x="34" y="24" width="5" height="22" rx="2.5" fill="url(#bd)"/>'
+                   + text(49, 42, title, 20, c1, 700, "start"))
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" role="img" aria-label="{escape(label)}"><defs>'
+        f'<linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/>'
+        f'<stop offset="1" stop-color="{c2}"/></linearGradient>'
+        '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101A33"/>'
+        '<stop offset="1" stop-color="#0A0D1C"/></linearGradient>'
+        f'<radialGradient id="gl" cx=".1" cy="0" r=".9"><stop offset="0" stop-color="{c1}" stop-opacity=".28"/>'
+        f'<stop offset="1" stop-color="{c1}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="gr" cx="1" cy="1" r=".8"><stop offset="0" stop-color="{c2}" stop-opacity=".24"/>'
+        f'<stop offset="1" stop-color="{c2}" stop-opacity="0"/></radialGradient></defs>'
+        + layer("bg") + layer("gl") + layer("gr", ' stroke="url(#bd)" stroke-width="2.5"')
+        + heading + body + "</svg>\n"
+    )
+    with open(os.path.join(OUT, name), "w", encoding="utf-8") as handle:
+        handle.write(svg)
+
+
+def overview(total, active, longest, since):
+    items = [
+        (f"{total:,}", "Contributions", "in the last year", "#00D9FF"),
+        (f"{active}", "Active days", "in the last year", "#DA7BFF"),
+        (f"{longest} days", "Longest streak", "in the last year", "#FF4D8D"),
+        (since, "On GitHub since", "and still building", "#FFD700"),
+    ]
+    body = ""
+    for i, (value, name, note, color) in enumerate(items):
+        x = 24 + i * 236
+        body += (f'<rect x="{x}" y="22" width="224" height="116" rx="18" fill="{color}" fill-opacity=".13" '
+                 f'stroke="{color}" stroke-opacity=".8" stroke-width="1.6"/>')
+        body += text(x + 112, 68, value, 34, color, 700)
+        body += text(x + 112, 96, name, 16, "#F1F5FB", 600)
+        body += text(x + 112, 118, note, 13, "#C6D0E0")
+    card("stats-overview.svg", 980, 160, "", "#00D9FF", "#FF4D8D", body,
+         "; ".join(f"{name}: {value}" for value, name, _, _ in items))
+
+
+def languages(counts, colors):
+    top = counts.most_common(6)
+    total = sum(counts.values()) or 1
+    radius, cx, cy = 74, 128, 176
+    around = 2 * math.pi * radius
+    body, offset = "", 0.0
+    for name, value in top:
+        length = around * value / total
+        body += (f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{colors[name]}" stroke-width="30" '
+                 f'stroke-dasharray="{max(length - 2, 0.5):.2f} {around:.2f}" stroke-dashoffset="{-offset:.2f}" '
+                 f'transform="rotate(-90 {cx} {cy})"/>')
+        offset += length
+    if top:
+        body += text(cx, cy - 1, f"{100 * top[0][1] / total:.0f}%", 25, "#FFFFFF", 700)
+        body += text(cx, cy + 19, top[0][0], 13, "#C6D0E0")
+    for i, (name, value) in enumerate(top):
+        y = 98 + i * 31
+        body += f'<circle cx="262" cy="{y - 5}" r="7" fill="{colors[name]}"/>'
+        body += text(278, y, name, 15, "#F1F5FB", 600, "start")
+        body += text(446, y, f"{100 * value / total:.1f}%", 14, "#C6D0E0", 400, "end")
+    card("stats-languages.svg", 480, 290, "Languages by Commits", "#FFD700", "#FF7A00", body,
+         "Languages by commits in the last year: "
+         + ", ".join(f"{name} {100 * value / total:.1f}%" for name, value in top))
+
+
+def heatmap(weeks):
+    weeks = weeks[-18:]
+    shades = {"NONE": "#1B2742", "FIRST_QUARTILE": "#0B6E74", "SECOND_QUARTILE": "#00A99D",
+              "THIRD_QUARTILE": "#00D98B", "FOURTH_QUARTILE": "#A3FF12"}
+    body, count, month = "", 0, None
+    for i, week in enumerate(weeks):
+        first = date.fromisoformat(week["contributionDays"][0]["date"])
+        x = 56 + i * 22
+        if first.month != month and i < len(weeks) - 1:
+            if month is not None or first.day <= 14:
+                body += text(x, 76, first.strftime("%b"), 12, "#C6D0E0", 400, "start")
+            month = first.month
+        for day in week["contributionDays"]:
+            row = (date.fromisoformat(day["date"]).weekday() + 1) % 7
+            count += day["contributionCount"]
+            body += (f'<rect x="{x}" y="{86 + row * 22}" width="18" height="18" rx="4.5" '
+                     f'fill="{shades[day["contributionLevel"]]}"/>')
+    for row, name in ((1, "M"), (3, "W"), (5, "F")):
+        body += text(42, 99 + row * 22, name, 11, "#C6D0E0")
+    body += text(56, 264, f"{count:,} contributions in {len(weeks)} weeks", 14, "#F1F5FB", 600, "start")
+    for i, shade in enumerate(shades.values()):
+        body += f'<rect x="{362 + i * 18}" y="252" width="14" height="14" rx="4" fill="{shade}"/>'
+    card("stats-activity.svg", 480, 290, "Recent Activity", "#00FF88", "#00C2FF", body,
+         f"{count} contributions in the last {len(weeks)} weeks")
+
+
+def milestones(value):
+    """Return the milestone already reached and the next one."""
+    steps = [n * 10 ** p for p in range(1, 7) for n in (1, 2.5, 5)]
+    reached = max([s for s in steps if s <= value], default=0)
+    return int(reached), int(next(s for s in steps if s > value))
+
+
+def trophies(items):
+    width, body = 180, ""
+    for i, (name, value, color) in enumerate(items):
+        x = 24 + i * 188
+        cx = x + width / 2
+        reached, target = milestones(value)
+        share = min(value / target, 1)
+        body += (f'<rect x="{x}" y="22" width="{width}" height="206" rx="18" fill="{color}" fill-opacity=".13" '
+                 f'stroke="{color}" stroke-opacity=".8" stroke-width="1.6"/>')
+        body += (f'<g transform="translate({cx} 40)"><path d="M-22 6H-36C-36 24 -28 31 -17 32M22 6H36C36 24 28 31 17 32" '
+                 f'fill="none" stroke="{color}" stroke-width="4.5" stroke-linecap="round"/>'
+                 f'<path d="M-23 0H23C23 26 15 42 0 45C-15 42 -23 26 -23 0Z" fill="{color}"/>'
+                 f'<path d="M-15 6C-14 20 -11 28 -6 33" fill="none" stroke="#FFFFFF" stroke-opacity=".55" '
+                 f'stroke-width="3.5" stroke-linecap="round"/>'
+                 f'<path d="M-4 44H4V54H-4ZM-17 54H17V62H-17Z" fill="{color}"/></g>')
+        body += text(cx, 136, f"{value:,}", 27, "#FFFFFF", 700)
+        body += text(cx, 158, name, 15, color, 600)
+        body += f'<rect x="{x + 20}" y="174" width="140" height="8" rx="4" fill="#FFFFFF" fill-opacity=".14"/>'
+        body += f'<rect x="{x + 20}" y="174" width="{max(140 * share, 8):.1f}" height="8" rx="4" fill="{color}"/>'
+        note = f"{reached:,}+ reached" if reached else "Getting started"
+        body += text(cx, 200, note, 12, "#F1F5FB")
+        body += text(cx, 216, f"Next: {target:,}", 12, "#C6D0E0")
+    card("trophies.svg", 980, 250, "", "#FFD700", "#BD00FF", body,
+         "Milestones: " + ", ".join(f"{name} {value:,}" for name, value, _ in items))
+
+
+def main():
+    result = fetch("https://api.github.com/graphql", {"query": QUERY, "variables": {"login": USER}})
+    if result.get("errors"):
+        raise SystemExit(f"GraphQL error: {result['errors']}")
+    user = result["data"]["user"]
+    commits = fetch(f"https://api.github.com/search/commits?q=author:{USER}&per_page=1")["total_count"]
+
+    collection = user["contributionsCollection"]
+    calendar = collection["contributionCalendar"]
+    days = [day for week in calendar["weeks"] for day in week["contributionDays"]]
+    longest = run = 0
+    for day in days:
+        run = run + 1 if day["contributionCount"] else 0
+        longest = max(longest, run)
+
+    counts, colors = Counter(), {}
+    for entry in collection["commitContributionsByRepository"]:
+        language = entry["repository"]["primaryLanguage"]
+        if language and not entry["repository"]["isFork"]:
+            counts[language["name"]] += entry["contributions"]["totalCount"]
+            colors[language["name"]] = language["color"] or "#8FA3BF"
+
+    eda = 0
+    repo = result["data"]["repository"]
+    if repo and repo["defaultBranchRef"]:
+        for node in repo["defaultBranchRef"]["target"]["history"]["nodes"]:
+            match = re.match(r"day-(\d+)", node["messageHeadline"])
+            eda = max(eda, int(match.group(1)) if match else 0)
+
+    os.makedirs(OUT, exist_ok=True)
+    overview(calendar["totalContributions"], sum(1 for d in days if d["contributionCount"]),
+             longest, user["createdAt"][:4])
+    languages(counts, colors)
+    heatmap(calendar["weeks"])
+    trophies([
+        ("Commits", commits, "#00D9FF"),
+        ("Followers", user["followers"]["totalCount"], "#FF4D8D"),
+        ("Pull Requests", user["pullRequests"]["totalCount"], "#00FF88"),
+        ("Own Projects", user["repositories"]["totalCount"], "#FF9F43"),
+        ("Daily EDAs", eda, "#DA7BFF"),
+    ])
+
+
+if __name__ == "__main__":
+    main()
