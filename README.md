@@ -90,7 +90,7 @@ class AasimAnsari:
 
 <div align="center">
 
-<i>From raw data to deployed models</i>
+<img src="./assets/stack/workflow.svg" width="98.5%" alt="Data science workflow: collect, clean, explore, model, deploy"/>
 
 <img src="./assets/stack/languages.svg" width="49%" alt="Languages &amp; Databases: Python, SQL, PostgreSQL, MongoDB, MySQL, Bash"/>
 <img src="./assets/stack/data-analysis.svg" width="49%" alt="Data Analysis &amp; Visualization: Pandas, NumPy, SciPy, Jupyter, Matplotlib, Seaborn, Plotly. Statistics, EDA, Feature Engineering"/>
