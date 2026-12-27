@@ -32,13 +32,13 @@ class AasimAnsari:
                             "Agentic AI", "Multi-Agent Systems", "Full Stack Development"]
         self.stack = {
             "Data Science"   : ["Pandas", "NumPy", "scikit-learn", "XGBoost",
-                                "TensorFlow", "PyTorch", "Matplotlib", "Seaborn"],
-            "Gen AI"         : ["LangChain", "LangGraph", "OpenAI API", "HuggingFace",
-                                "RAG", "Groq", "Ollama", "LlamaIndex"],
-            "Agentic AI"     : ["CrewAI", "AutoGen", "LangGraph", "Multi-Agent Systems"],
-            "Full Stack"     : ["Python", "React", "FastAPI", "Node.js", "MongoDB",
-                                "TailwindCSS", "Flask", "TypeScript"],
+                                "TensorFlow", "Matplotlib", "Seaborn"],
+            "Gen AI"         : ["OpenAI API", "LangChain", "HuggingFace"],
+            "Full Stack"     : ["Python", "TypeScript", "React", "Node.js",
+                                "FastAPI", "Flask", "MongoDB", "TailwindCSS"],
         }
+        self.learning    = ["LangGraph", "CrewAI", "AutoGen", "PyTorch",
+                            "LlamaIndex", "Groq", "Ollama"]
         self.current_focus = "Full Stack Data Science with Gen AI and Agentic AI"
         self.open_to     = ["Full-Time Roles", "Internships", "Open Source Contributions", "Collaborations"]
 
@@ -60,6 +60,7 @@ class AasimAnsari:
 
 ![Available](https://img.shields.io/badge/STATUS-AVAILABLE-00FF00?style=for-the-badge&amp;labelColor=0D1117)
 
+- 🧑‍💻 **Full-Time** — Data Science / Gen AI / Full Stack
 - 🎯 **Internship** — Data Science / Gen AI / Full Stack
 - 🔬 **Research** — Agentic AI, RAG Systems, LLMs
 - 💼 **Freelance** — Full Stack + AI Projects
